@@ -10,6 +10,7 @@
     defaultEditor = true;
     viAlias = true;
     vimAlias = true;
+
     configure = {
       customRC = ''
 	set expandtab
@@ -19,7 +20,7 @@
       '';
 
       packages.myVimPackage = with pkgs.vimPlugins; {
-        start = [ ctrlp-vim blink-cmp telescope-nvim ];
+        start = [ telescope-nvim ];
       };
     };
 
