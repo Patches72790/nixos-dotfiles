@@ -147,6 +147,52 @@ in
       "docker-compose-servarr-project-root.target"
     ];
   };
+
+
+  virtualisation.oci-containers.containers."bazarr" = {
+    image = "ghcr.io/hotio/bazaar";
+    environment = {
+      "PGID" = "1000";
+      "PUID" = "1000";
+      "TZ" = "UTC";
+    };
+    volumes = [
+      "${host_base_data_path}:/data:rw"
+      "${host_base_config_path}/bazaar:/config:rw"
+    ];
+    ports = [
+      "6767:6767/tcp"
+    ];
+    dependsOn = [
+      "vpn"
+    ];
+    log-driver = "journald";
+    extraOptions = [
+      "--network-alias=bazaar"
+      "--network=servarr-project_media-network"
+    ];
+  };
+  systemd.services."docker-bazaar" = {
+    serviceConfig = {
+      Restart = lib.mkOverride 90 "always";
+      RestartMaxDelaySec = lib.mkOverride 90 "1m";
+      RestartSec = lib.mkOverride 90 "100ms";
+      RestartSteps = lib.mkOverride 90 9;
+    };
+    after = [
+      "docker-network-servarr-project_media-network.service"
+    ];
+    requires = [
+      "docker-network-servarr-project_media-network.service"
+    ];
+    partOf = [
+      "docker-compose-servarr-project-root.target"
+    ];
+    wantedBy = [
+      "docker-compose-servarr-project-root.target"
+    ];
+  };
+
   virtualisation.oci-containers.containers."radarr" = {
     image = "ghcr.io/hotio/radarr";
     environment = {

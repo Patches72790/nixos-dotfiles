@@ -14,9 +14,19 @@
       "dotfiles"
       "nas-users"
       "docker"
+      "servarr"
     ];
-    # openssh.authorizedKeys.keys = [
-    # ];
+  };
+
+  users.groups.servarr = {
+    gid = 990;
+  };
+
+  users.users.servarr = {
+    isSystemUser = true;
+    group = "servarr";
+    uid = 990;
+    extraGroups = ["docker" "nas-users"];
   };
 
 }
