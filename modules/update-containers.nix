@@ -71,6 +71,16 @@ in
     };
   };
 
+  systemd.timers.update-containers = {
+    description = "Schedule background OCI container updates";
+    wantedBy = [ "timers.target" ];
+    timerConfig = {
+      OnCalendar = "weekly"; # Or "daily", or "Sun *-*-* 03:00:00"
+      Persistent = true;     # Runs on next boot if the server was off during the scheduled time
+      RandomizedDelaySec = "15m";
+    };
+  };
+
   # add shell alias for easier running
   environment.shellAliases = {
     update-servarr-containers = "sudo systemctl start --no-block update-servarr-containers";
