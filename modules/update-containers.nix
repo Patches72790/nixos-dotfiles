@@ -22,38 +22,39 @@ let
   ) config.virtualisation.oci-containers.containers;
 
   updateScript = pkgs.writeShellScriptBin "update-servarr-containers" ''
-    	    set -euo pipefail
+    set -euo pipefail
 
-    # 1. Pull all images first without interrupting running containers
-    ${lib.concatStringsSep "\n" (
-      lib.mapAttrsToList (name: cfg: ''
-        echo "Checking ${name} (${cfg.image})..."
-        old_id=$(${pkgs.docker}/bin/docker image inspect --format '{{.Id}}' "${cfg.image}" 2>/dev/null || echo "none")
-        ${pkgs.docker}/bin/docker pull "${cfg.image}"
-        new_id=$(${pkgs.docker}/bin/docker image inspect --format '{{.Id}}' "${cfg.image}")
+    services_to_restart=()
 
-        if [ "$old_id" != "$new_id" ]; then
-          echo "-> Update queued for ${name}"
-          services_to_restart+=("docker-${name}.service")
-        else
-          echo "-> ${name} is already up to date."
-        fi
-      '') selectedContainers
-    )}
+    ${lib.concatStringsSep "\n" (lib.mapAttrsToList (name: cfg: ''
+      echo "Checking ${name} (${cfg.image})..."
+      old_id=$(${pkgs.docker}/bin/docker image inspect --format '{{.Id}}' "${cfg.image}" 2>/dev/null || true)
 
-    # 2. Restart all updated services together in one command
+      if ! ${pkgs.docker}/bin/docker pull "${cfg.image}"; then
+        echo "Warning: Failed to pull ${cfg.image}" >&2
+        exit 1
+      fi
+
+      new_id=$(${pkgs.docker}/bin/docker image inspect --format '{{.Id}}' "${cfg.image}" 2>/dev/null || true)
+
+      if [ -n "$new_id" ] && [ "$old_id" != "$new_id" ]; then
+        echo "-> Update queued for ${name} ($old_id -> $new_id)"
+        services_to_restart+=("docker-${name}.service")
+      else
+        echo "-> ${name} is already up to date."
+      fi
+    '') selectedContainers)}
+
     if [ ''${#services_to_restart[@]} -gt 0 ]; then
-      echo "Restarting updated stack services together: ''${services_to_restart[*]}..."
+      echo "Restarting updated services together: ''${services_to_restart[*]}..."
       systemctl restart "''${services_to_restart[@]}"
     else
       echo "No updates found. All containers left running."
     fi
 
-
-        echo "Pruning old dangling images..."
-        ${pkgs.docker}/bin/docker image prune -f
-
-    	'';
+    echo "Pruning old dangling images..."
+    ${pkgs.docker}/bin/docker image prune -f || true
+  '';
 in
 {
   systemd.services.update-servarr-containers = {
