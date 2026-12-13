@@ -150,7 +150,7 @@ in
 
 
   virtualisation.oci-containers.containers."bazarr" = {
-    image = "ghcr.io/hotio/bazaar";
+    image = "lscr.io/linuxserver/bazarr:latest";
     environment = {
       "PGID" = "990";
       "PUID" = "990";
@@ -158,7 +158,7 @@ in
     };
     volumes = [
       "${host_base_data_path}:/data:rw"
-      "${host_base_config_path}/bazaar:/config:rw"
+      "${host_base_config_path}/bazarr:/config:rw"
     ];
     ports = [
       "6767:6767/tcp"
@@ -168,11 +168,11 @@ in
     ];
     log-driver = "journald";
     extraOptions = [
-      "--network-alias=bazaar"
+      "--network-alias=bazarr"
       "--network=servarr-project_media-network"
     ];
   };
-  systemd.services."docker-bazaar" = {
+  systemd.services."docker-bazarr" = {
     serviceConfig = {
       Restart = lib.mkOverride 90 "always";
       RestartMaxDelaySec = lib.mkOverride 90 "1m";
