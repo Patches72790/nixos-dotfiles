@@ -13,5 +13,7 @@
     secrets.wireguard_private_key = { };
 
     secrets.hardcover_calibre_api_key = { };
+
+    secrets.homarr_secret_encryption_key = { };
   };
 }

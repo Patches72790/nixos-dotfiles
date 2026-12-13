@@ -36,6 +36,7 @@
     nixfmt
     nixfmt-tree
     tree
+    openssl
   ];
 
   environment.shellAliases = {

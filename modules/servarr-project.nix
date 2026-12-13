@@ -18,6 +18,51 @@ in
   };
   virtualisation.oci-containers.backend = "docker";
 
+  sops.templates."container-env.homarr.env".content = ''
+    SECRET_ENCRYPTION_KEY="${config.sops.placeholder.homarr_secret_encryption_key}"
+  '';
+
+  virtualisation.oci-containers.containers."homarr" = {
+    image = "ghcr.io/homarr-labs/homarr:latest";
+    environmentFiles = [
+      config.sops.templates."container-env.env".path
+    ];
+    volumes = [
+      "${host_base_config_path}/homarr/appdata:/appdata:rw"
+    ];
+    ports = [
+      "7575:7575/tcp"
+    ];
+    dependsOn = [
+      "vpn"
+    ];
+    log-driver = "journald";
+    extraOptions = [
+      "--network-alias=homarr"
+      "--network=servarr-project_media-network"
+    ];
+  };
+  systemd.services."docker-homarr" = {
+    serviceConfig = {
+      Restart = lib.mkOverride 90 "always";
+      RestartMaxDelaySec = lib.mkOverride 90 "1m";
+      RestartSec = lib.mkOverride 90 "100ms";
+      RestartSteps = lib.mkOverride 90 9;
+    };
+    after = [
+      "docker-network-servarr-project_media-network.service"
+    ];
+    requires = [
+      "docker-network-servarr-project_media-network.service"
+    ];
+    partOf = [
+      "docker-compose-servarr-project-root.target"
+    ];
+    wantedBy = [
+      "docker-compose-servarr-project-root.target"
+    ];
+  };
+
   # Containers
   virtualisation.oci-containers.containers."flaresolverr" = {
     image = "ghcr.io/flaresolverr/flaresolverr:latest";
