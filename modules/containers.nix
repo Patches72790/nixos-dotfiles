@@ -3,6 +3,7 @@
 {
   imports = [
     ./servarr-project.nix
+    ./update-containers.nix
   ];
 
   networking.firewall.allowedTCPPorts = [ 8083 ];
