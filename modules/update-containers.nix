@@ -72,6 +72,6 @@ in
 
   # add shell alias for easier running
   environment.shellAliases = {
-    update-servarr-containers = "sudo systemctl start --noblock update-servarr-containers";
+    update-servarr-containers = "sudo systemctl start --no-block update-servarr-containers";
   };
 }
