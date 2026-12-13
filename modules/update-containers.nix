@@ -63,7 +63,7 @@ in
       "network-online.target"
     ];
     requires = [ "docker.service" ];
-    wants = [ "network-oneline.target" ];
+    wants = [ "network-online.target" ];
     serviceConfig = {
       Type = "oneshot";
       ExecStart = lib.getExe updateScript;
