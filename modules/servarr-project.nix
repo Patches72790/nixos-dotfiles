@@ -23,8 +23,8 @@ in
     image = "ghcr.io/flaresolverr/flaresolverr:latest";
     environment = {
       "LOG_LEVEL" = "info";
-      "PGID" = "1000";
-      "PUID" = "1000";
+      "PGID" = "990";
+      "PUID" = "990";
       "TZ" = "UTC";
     };
     volumes = [
@@ -65,8 +65,8 @@ in
   virtualisation.oci-containers.containers."jellyfin" = {
     image = "jellyfin/jellyfin";
     environment = {
-      "PGID" = "1000";
-      "PUID" = "1000";
+      "PGID" = "990";
+      "PUID" = "990";
       "TZ" = "UTC";
     };
     volumes = [
@@ -108,8 +108,8 @@ in
   virtualisation.oci-containers.containers."prowlarr" = {
     image = "ghcr.io/hotio/prowlarr";
     environment = {
-      "PGID" = "1000";
-      "PUID" = "1000";
+      "PGID" = "990";
+      "PUID" = "990";
       "TZ" = "UTC";
     };
     volumes = [
@@ -152,8 +152,8 @@ in
   virtualisation.oci-containers.containers."bazarr" = {
     image = "ghcr.io/hotio/bazaar";
     environment = {
-      "PGID" = "1000";
-      "PUID" = "1000";
+      "PGID" = "990";
+      "PUID" = "990";
       "TZ" = "UTC";
     };
     volumes = [
@@ -196,8 +196,8 @@ in
   virtualisation.oci-containers.containers."radarr" = {
     image = "ghcr.io/hotio/radarr";
     environment = {
-      "PGID" = "1000";
-      "PUID" = "1000";
+      "PGID" = "990";
+      "PUID" = "990";
       "TZ" = "UTC";
     };
     volumes = [
@@ -239,8 +239,8 @@ in
   virtualisation.oci-containers.containers."sonarr" = {
     image = "ghcr.io/hotio/sonarr";
     environment = {
-      "PGID" = "1000";
-      "PUID" = "1000";
+      "PGID" = "990";
+      "PUID" = "990";
       "TZ" = "UTC";
     };
     volumes = [
@@ -282,8 +282,8 @@ in
   virtualisation.oci-containers.containers."transmission" = {
     image = "lscr.io/linuxserver/transmission:latest";
     environment = {
-      "PGID" = "1000";
-      "PUID" = "1000";
+      "PGID" = "990";
+      "PUID" = "990";
       "TRANSMISSION_DOWNLOAD_DIR" = "/data/downloads/complete";
       "TRANSMISSION_INCOMPLETE_DIR" = "/data/downloads/incomplete";
       "TZ" = "UTC";
