@@ -26,7 +26,10 @@
     isSystemUser = true;
     group = "servarr";
     uid = 990;
-    extraGroups = ["docker" "nas-users"];
+    extraGroups = [
+      "docker"
+      "nas-users"
+    ];
   };
 
 }

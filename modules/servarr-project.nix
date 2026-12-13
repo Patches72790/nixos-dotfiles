@@ -25,7 +25,7 @@ in
       "LOG_LEVEL" = "info";
       "PGID" = "990";
       "PUID" = "990";
-      "TZ" = "UTC";
+      "TZ" = "America/Chicago";
     };
     volumes = [
       "${host_base_config_path}/flaresolverr:/config:rw"
@@ -67,7 +67,7 @@ in
     environment = {
       "PGID" = "990";
       "PUID" = "990";
-      "TZ" = "UTC";
+      "TZ" = "America/Chicago";
     };
     volumes = [
       "${host_base_data_path}/media:/media:rw"
@@ -110,7 +110,7 @@ in
     environment = {
       "PGID" = "990";
       "PUID" = "990";
-      "TZ" = "UTC";
+      "TZ" = "America/Chicago";
     };
     volumes = [
       "${host_base_config_path}/prowlarr:/config:rw"
@@ -148,13 +148,12 @@ in
     ];
   };
 
-
   virtualisation.oci-containers.containers."bazarr" = {
     image = "lscr.io/linuxserver/bazarr:latest";
     environment = {
       "PGID" = "990";
       "PUID" = "990";
-      "TZ" = "UTC";
+      "TZ" = "America/Chicago";
     };
     volumes = [
       "${host_base_data_path}:/data:rw"
@@ -198,7 +197,7 @@ in
     environment = {
       "PGID" = "990";
       "PUID" = "990";
-      "TZ" = "UTC";
+      "TZ" = "America/Chicago";
     };
     volumes = [
       "${host_base_data_path}:/data:rw"
@@ -241,7 +240,7 @@ in
     environment = {
       "PGID" = "990";
       "PUID" = "990";
-      "TZ" = "UTC";
+      "TZ" = "America/Chicago";
     };
     volumes = [
       "${host_base_data_path}:/data:rw"
@@ -284,12 +283,10 @@ in
     environment = {
       "PGID" = "990";
       "PUID" = "990";
-      "TRANSMISSION_DOWNLOAD_DIR" = "/data/downloads/complete";
-      "TRANSMISSION_INCOMPLETE_DIR" = "/data/downloads/incomplete";
-      "TZ" = "UTC";
+      "TZ" = "America/Chicago";
     };
     volumes = [
-      "${host_base_data_path}/downloads:/data/downloads:rw"
+      "${host_base_data_path}:/data:rw"
       "${host_base_config_path}/transmission:/config:rw"
     ];
     dependsOn = [

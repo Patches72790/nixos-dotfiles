@@ -26,8 +26,8 @@
         AllowUnencrypted = true;
 
         # This tells Cockpit how to handle cookie security flags over unencrypted connections
-        ProtocolHeader = "X-Forwarded-Proto"; 
-        
+        ProtocolHeader = "X-Forwarded-Proto";
+
         # Use http:// explicitly in your Origins list
         Origins = lib.mkForce "http://127.0.0.1:9090 http://localhost:9090 http://orpheus-nas:9090";
       };

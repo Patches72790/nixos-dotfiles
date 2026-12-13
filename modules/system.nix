@@ -19,8 +19,14 @@
 
   boot = {
     initrd = {
-        kernelModules = [ "amdgpu" ];
-        availableKernelModules = ["r8169" "r8152" "e1000e" "igc" "tg3"];
+      kernelModules = [ "amdgpu" ];
+      availableKernelModules = [
+        "r8169"
+        "r8152"
+        "e1000e"
+        "igc"
+        "tg3"
+      ];
     };
 
     kernelParams = [

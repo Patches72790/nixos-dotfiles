@@ -13,10 +13,10 @@
 
     configure = {
       customRC = ''
-	set expandtab
-        set number
-        set relativenumber
-        set list
+        	set expandtab
+                set number
+                set relativenumber
+                set list
       '';
 
       packages.myVimPackage = with pkgs.vimPlugins; {
